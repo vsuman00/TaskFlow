@@ -1,0 +1,13 @@
+
+> taskapp-backend@1.0.0 start
+> node src/app.js
+
+Server running on port 5001
+MongoDB Connected: ac-ejh6ebz-shard-00-01.esvracb.mongodb.net
+[2026-01-20T15:46:14.679Z] POST /api/auth/register
+[2026-01-20T15:46:14.951Z] POST /api/tasks
+[2026-01-20T15:46:15.005Z] GET /api/tasks
+[2026-01-20T15:46:15.073Z] GET /api/tasks/696fa34665173bce7a96822d
+[2026-01-20T15:46:15.118Z] PUT /api/tasks/696fa34665173bce7a96822d
+[2026-01-20T15:46:15.188Z] DELETE /api/tasks/696fa34665173bce7a96822d
+[2026-01-20T15:46:15.248Z] GET /api/tasks/696fa34665173bce7a96822d
