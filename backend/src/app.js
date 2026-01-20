@@ -11,6 +11,9 @@ const taskRoutes = require("./routes/tasks");
 // Initialize express
 const app = express();
 
+// Connect to database
+connectDB();
+
 // Middleware
 app.use(
   cors({
@@ -19,18 +22,6 @@ app.use(
   }),
 );
 app.use(express.json());
-
-// Connect to database on each request (serverless compatible)
-app.use(async (req, res, next) => {
-  try {
-    await connectDB();
-    next();
-  } catch (error) {
-    res
-      .status(500)
-      .json({ success: false, message: "Database connection error" });
-  }
-});
 
 // Health check
 app.get("/api/health", (req, res) => {
@@ -62,11 +53,6 @@ app.use((err, req, res, next) => {
 
 // Start server
 const PORT = process.env.PORT || 5000;
-// Only listen if not running in a serverless environment (Vercel)
-if (require.main === module) {
-  app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
-  });
-}
-
-module.exports = app;
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
