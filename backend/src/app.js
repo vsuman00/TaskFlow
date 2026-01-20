@@ -11,9 +11,6 @@ const taskRoutes = require("./routes/tasks");
 // Initialize express
 const app = express();
 
-// Connect to database
-connectDB();
-
 // Middleware
 app.use(
   cors({
@@ -22,6 +19,18 @@ app.use(
   }),
 );
 app.use(express.json());
+
+// Connect to database on each request (serverless compatible)
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    res
+      .status(500)
+      .json({ success: false, message: "Database connection error" });
+  }
+});
 
 // Health check
 app.get("/api/health", (req, res) => {
